@@ -757,6 +757,12 @@ html {
   box-shadow: inset 0 0 0 1px rgba(118, 172, 140, 0.32);
 }
 
+.pricing-pack-note {
+  margin: 18px auto 0;
+  text-align: center;
+  font-weight: 600;
+}
+
 .pricing-trial-label {
   font-size: 0.75rem;
   text-transform: uppercase;
