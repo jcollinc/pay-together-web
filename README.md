@@ -26,6 +26,7 @@ This is the landing page for PayTogether, plus its legal pages. It is plain HTML
 - `index.html`, `privacy/`, `terms/`, `refund-policy/`, `404.html` - the pages
 - `analytics.js` - visit counts in PostHog, sent only from paytogether.io with no cookies, through the `/ingest` proxy in `vercel.json`
 - `carousel.js`, `utm.js` - the screenshot carousel, and UTM tags carried onto app links
+- `phone-store.js` - on phones, shows one store badge and sends "Get started free" to that store
 - `assets/vendor/` - pinned copies of Glide and PostHog, one folder per version
 
 ## Current Status

@@ -167,6 +167,27 @@ li {
   }
 }
 
+/* A phone whose store we know (phone-store.js): one badge, in the bar beside the logo */
+[data-phone-os="ios"] .nav-actions a[href*="play.google.com"],
+[data-phone-os="android"] .nav-actions a[href*="apps.apple.com"],
+[data-phone-os] .hero-badges {
+  display: none;
+}
+
+@media (max-width:768px) {
+  [data-phone-os] .nav-actions {
+    display: flex;
+  }
+
+  [data-phone-os] .nav-actions .play-badge {
+    height: 32px;
+  }
+
+  [data-phone-os] .logo-img {
+    --logo-height: min(34px, 7.4vw);
+  }
+}
+
 @media (max-width:600px) {
   .container {
     padding: 0 14px
