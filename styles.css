@@ -2,7 +2,6 @@
 :root {
   --container-max: 1100px;
   --min-page-width: 334px;
-  --accent: #0b6cf6;
   --muted: #6b7280;
   --brand-dark: #165a33;
   --brand-light: #76ac8c;
@@ -221,17 +220,6 @@ html {
 .hero-cta .btn {
   padding: 12px 24px;
   font-size: 0.95rem;
-}
-
-.btn.pill.hero-primary {
-  background: #0b6cf6;
-  border-color: #0b6cf6;
-  box-shadow: 0 8px 24px rgba(11, 108, 246, 0.35);
-}
-
-.btn.pill.hero-primary:hover {
-  background: #084fc1;
-  border-color: #084fc1;
 }
 
 /* Ghost secondary on the dark hero — keeps "Get started free" dominant */
@@ -666,20 +654,6 @@ html {
   transform: translateY(-4px);
 }
 
-.popular-badge {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--brand-light);
-  color: white;
-  padding: 6px 20px;
-  border-radius: 16px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(118, 172, 140, 0.3);
-}
-
 .pricing-card-header {
   text-align: center;
   margin-bottom: 20px;
@@ -723,7 +697,7 @@ html {
 .period {
   font-size: 0.9rem;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .annual-pill {
@@ -789,7 +763,7 @@ html {
   font-size: 0.85rem;
   color: var(--brand-dark);
   margin: 0 0 16px 0;
-  font-weight: 500;
+  font-weight: 400;
   padding-left: 30px;
 }
 
@@ -869,36 +843,6 @@ html {
   font-weight: 600;
 }
 
-.pricing-availability {
-  margin: 0 auto 32px;
-  text-align: center;
-  max-width: 760px;
-}
-
-.pricing-availability .pricing-note {
-  margin: 0 auto 12px;
-}
-
-.pricing-availability .pricing-note:last-child {
-  margin-bottom: 0;
-}
-
-.pricing-icon {
-  width: 18px;
-  height: 18px;
-  vertical-align: -3px;
-  margin-right: 4px;
-}
-
-.pricing-note {
-  margin: 0 auto 32px;
-  text-align: center;
-  color: var(--brand-light);
-  font-size: 1.02rem;
-  font-weight: 600;
-  max-width: 760px;
-}
-
 @media (max-width: 768px) {
   .pricing {
     padding: 100px 0 50px;
@@ -942,12 +886,6 @@ html {
   .amount {
     font-size: 2.25rem;
   }
- 
-   .pricing-note {
-    font-size: 0.95rem;
-    margin: 0 auto 24px;
-    padding: 0 16px;
-   }
  }
  
  @media (max-width: 480px) {
@@ -975,12 +913,6 @@ html {
   .amount {
     font-size: 2rem;
   }
- 
-   .pricing-note {
-    margin: 0 auto 20px;
-    font-size: 0.9rem;
-    padding: 0 12px;
-   }
  }
  
  /* Carousel */
@@ -1120,8 +1052,9 @@ h2.carousel-caption {
   transform: translateY(-1px)
 }
 
-.glide__arrows .carousel-btn:focus {
-  outline: 2px solid rgba(255, 255, 255, 0.12)
+.glide__arrows .carousel-btn:focus-visible {
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 6px var(--brand-dark);
 }
 
 .arrow-glyph {
@@ -1158,10 +1091,6 @@ h2.carousel-caption {
 }
 
 @media (min-width:901px) and (max-width:1200px) {
-  .carousel-track {
-    gap: 40px;
-  }
-
   .carousel-item {
     width: calc((100% - 40px) / 2);
     max-width: none;
@@ -1199,10 +1128,6 @@ h2.carousel-caption {
     width: min(360px, 88vw) !important;
     max-width: 360px !important;
     min-width: 320px !important;
-  }
-
-  .carousel-track {
-    gap: 24px
   }
 
   .carousel-inner {
@@ -1268,12 +1193,6 @@ h2.carousel-caption {
 
   .glide__track {
     width: 100% !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel-track {
-    animation: none
   }
 }
 
@@ -1804,12 +1723,6 @@ h2.carousel-caption {
   width: 20px;
   height: 20px;
   fill: currentColor;
-}
-
-.footer-tag {
-  margin: 0;
-  opacity: 0.92;
-  font-size: 0.95rem;
 }
 
 .footer-right {

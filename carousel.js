@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function(){
     peek: 0,
     bound: true,
     autoplay: false,
+    animationDuration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400,
     keyboard: true,
     breakpoints: {
       1200: { perView: 2, gap: 40 },
@@ -16,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function(){
       768: { perView: 1, gap: 24 }
     }
   });
+  glide.on('run', function(){ document.dispatchEvent(new CustomEvent('tour:moved')); });
   glide.mount();
 });
 
