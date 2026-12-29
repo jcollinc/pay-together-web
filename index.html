@@ -40,16 +40,20 @@
   }
   </script>
   <!-- Playful but professional font -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <!-- Glide carousel (CDN) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/css/glide.core.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide/dist/glide.min.js" defer></script>
-  <!-- Lucide icons -->
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Glide carousel, self-hosted -->
+  <link rel="stylesheet" href="assets/vendor/glide-3.7.1/glide.core.min.css">
+  <script src="assets/vendor/glide-3.7.1/glide.min.js" defer></script>
   <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="/analytics.js"></script>
 </head>
 
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="check" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></symbol>
+  </svg>
   <header class="site-header">
     <nav class="nav container" aria-label="Primary navigation">
       <div class="brand">
@@ -156,11 +160,75 @@
       <div class="container carousel-inner">
         <div class="glide" id="glide">
           <div class="glide__track" data-glide-el="track">
-            <ul class="glide__slides" id="carousel-slides"></ul>
+            <ul class="glide__slides" id="carousel-slides">
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/01%20Your%20Groups.webp" alt="Your Groups" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Your Groups</h2>
+                  <p class="carousel-sub">See every group at a glance, with participants, join codes, and recent activity all in one place</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/02%20Choose%20a%20Theme.webp" alt="Make It Yours" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Make It Yours</h2>
+                  <p class="carousel-sub">Switch between light, dark, and colorful themes so the app looks the way you like</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/03%20Choose%20How%20to%20Split.webp" alt="Choose How to Split" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Choose How to Split</h2>
+                  <p class="carousel-sub">Split it evenly, pick who had what, or let everyone pick their own</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/04%20Pick%20What%20You%20Had.webp" alt="Pick What You Had" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Pick What You Had</h2>
+                  <p class="carousel-sub">Everyone taps exactly what they had, and their total updates instantly</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/05%20Send%20One%20Link.webp" alt="Send One Link" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Send One Link</h2>
+                  <p class="carousel-sub">Friends open it and pick their items, with no app and no account</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/06%20See%20Who%20Owes%20What.webp" alt="See Who Owes What" loading="lazy" /></div>
+                  <h2 class="carousel-caption">See Who Owes What</h2>
+                  <p class="carousel-sub">Tax and tip are already in, and everyone sees how to pay you back</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/09%20Settle%20Up.webp" alt="Smart Settle Up" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Smart Settle Up</h2>
+                  <p class="carousel-sub">Get the fewest payments needed to clear every balance, recorded with a single tap</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/10%20Get%20Paid%20Back.webp" alt="Get Paid Back" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Get Paid Back</h2>
+                  <p class="carousel-sub">Add your Venmo, Cash App, or other handles so people know exactly how to pay you back</p>
+                </div>
+              </li>
+              <li class="glide__slide">
+                <div class="carousel-item">
+                  <div class="carousel-card"><img src="assets/images/features/11%20Save%20Favorites.webp" alt="Save Favorites" loading="lazy" /></div>
+                  <h2 class="carousel-caption">Save Favorites</h2>
+                  <p class="carousel-sub">Store recurring expenses for one-tap entry, with smart [Month] and [Day] variables</p>
+                </div>
+              </li>
+            </ul>
           </div>
           <div class="glide__arrows" data-glide-el="controls">
-            <button class="glide__arrow glide__arrow--left carousel-btn" data-glide-dir="<"><span class="arrow-glyph">➤</span></button>
-            <button class="glide__arrow glide__arrow--right carousel-btn" data-glide-dir=">"><span class="arrow-glyph">➤</span></button>
+            <button type="button" class="glide__arrow glide__arrow--left carousel-btn" data-glide-dir="&lt;" aria-label="Previous screenshot"><span class="arrow-glyph" aria-hidden="true">➤</span></button>
+            <button type="button" class="glide__arrow glide__arrow--right carousel-btn" data-glide-dir="&gt;" aria-label="Next screenshot"><span class="arrow-glyph" aria-hidden="true">➤</span></button>
           </div>
         </div>
       </div>
@@ -196,7 +264,15 @@
             </div>
             
             <div class="pricing-card-body">
-              <ul class="features-list" id="free-features"></ul>
+              <ul class="features-list" id="free-features">
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>No ads</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Unlimited groups</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Unlimited expenses (no daily limits)</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Up to 5 favorites with dynamic templates</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Save payment methods to your profile</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Custom expense categories</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Smart settle-up suggestions</span></li>
+              </ul>
             </div>
             
             <div class="pricing-card-footer">
@@ -222,7 +298,14 @@
             
             <div class="pricing-card-body">
               <p class="includes">Everything in Free, plus:</p>
-              <ul class="features-list" id="plus-features"></ul>
+              <ul class="features-list" id="plus-features">
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Receipt scanning</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Share receipts with guests</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Unlimited favorites</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Search and filter transactions</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Advanced spending analytics</span></li>
+                <li class="feature-item"><svg class="check-icon" aria-hidden="true"><use href="#check"></use></svg><span>Export data to CSV</span></li>
+              </ul>
             </div>
             
             <div class="pricing-card-footer">
@@ -255,188 +338,89 @@
           <p class="lead">Some good-to-knows as you get started with PayTogether</p>
         </div>
 
-        <ul class="faq-list" id="faq-list"></ul>
+        <ul class="faq-list" id="faq-list">
+          <li>
+            <details class="faq-item" id="faq-how-it-works">
+              <summary>How does PayTogether work?</summary>
+              <p>Create or join a group, add shared expenses in seconds, and let PayTogether keep balances accurate for everyone. Add common expenses to favorites and avoid re-entering the same details repeatedly. Upload receipts to quickly capture expenses, and let group members and non-group members alike claim their items and see what they owe. When you're ready to settle up, PayTogether suggests the most efficient payments for everyone.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-mobile-app">
+              <summary>Is there a mobile app?</summary>
+              <p>Yes! PayTogether is available for both iPhone and Android. Download it from the <a href="https://apps.apple.com/us/app/paytogether-split-expenses/id6759358041" target="_blank" rel="noopener noreferrer">App Store</a> or <a href="https://play.google.com/store/apps/details?id=app.paytogether" target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-security">
+              <summary>Is my data secure?</summary>
+              <p>All communication with PayTogether is encrypted with HTTPS and guarded by strict access controls. Only the people you invite into a group can see its balances, and we never hand that data to outside parties.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-accounts">
+              <summary>Do all group members need accounts?</summary>
+              <p>Nope! You can add people to a group and split with them even if they don't have an account. They'll just need one to view the group themselves. Linked accounts can also save their payment methods, so whoever owes them sees how to pay.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-who-needs-plus">
+              <summary>Who needs PayTogether Plus?</summary>
+              <p>PayTogether Plus is for anyone who wants the full feature set: receipt scanning, unlimited favorites, detailed analytics, CSV exports, and advanced search and filter. If you only want to scan receipts, you can buy 20 scans for $1.99 instead. They never expire.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-receipt-scanning">
+              <summary>How does receipt scanning work?</summary>
+              <p>Take a photo of the receipt and PayTogether reads every item for you. Then split it evenly, pick who had what, or send a link so everyone can tap what they had. Tax and tip are shared fairly. Scanning comes with Plus, or you can buy 20 scans for $1.99. They never expire.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-guests">
+              <summary>How do guests claim items on a receipt?</summary>
+              <p>Send one link, and anyone can open it, tap what they had, and see their total. No app or account needed. They'll also see your saved payment methods, so they know how to pay you back. When you split with a group, anyone new is added to it by name, so the balances stay right.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-charge-splits">
+              <summary>How do charge splits work?</summary>
+              <p>Tax, tip, fees, and discounts are shared based on what each person had, so a bigger order covers more of the tip. If you split a receipt evenly, everyone pays the same share of the whole bill.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-currencies">
+              <summary>Does PayTogether support different currencies?</summary>
+              <p>Yes! Each group has a home currency. Expenses and receipts scanned in a different currency are automatically converted using current exchange rates. The converted amounts appear alongside the original currency so everyone knows exactly what they owe.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-extra-favorites">
+              <summary>What happens to my extra favorites if I leave Plus?</summary>
+              <p>Your five most recently used favorites stay active. Any extras are safely stored and can be reactivated if you're within the limit. Upgrading to Plus again will restore them all automatically.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-export">
+              <summary>Can I export my transactions?</summary>
+              <p>Plus members can export group data to CSV, making it simple to run reports, share with other members, or archive history.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-support">
+              <summary>How do I get support?</summary>
+              <p>Drop a note to <a href="mailto:support@paytogether.io">support@paytogether.io</a> and we'll get back to you as soon as we can.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item" id="faq-feedback">
+              <summary>Do you take feature requests and feedback?</summary>
+              <p>Absolutely! We love hearing how we can make PayTogether work better for your specific needs. Whether it's a small improvement or a big new feature idea, drop us a line at <a href="mailto:feedback@paytogether.io">feedback@paytogether.io</a>.</p>
+            </details>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <script>
-      (function () {
-        var carouselData = [
-          { image: '01 Your Groups.webp',
-            caption: 'Your Groups',
-            sub: 'See every group at a glance, with participants, join codes, and recent activity all in one place'
-          },
-          { image: '02 Choose a Theme.webp',
-            caption: 'Make It Yours',
-            sub: 'Switch between light, dark, and colorful themes so the app looks the way you like'
-          },
-          { image: '03 Choose How to Split.webp',
-            caption: 'Choose How to Split',
-            sub: 'Split it evenly, pick who had what, or let everyone pick their own'
-          },
-          { image: '04 Pick What You Had.webp',
-            caption: 'Pick What You Had',
-            sub: 'Everyone taps exactly what they had, and their total updates instantly'
-          },
-          { image: '05 Send One Link.webp',
-            caption: 'Send One Link',
-            sub: 'Friends open it and pick their items, with no app and no account'
-          },
-          { image: '06 See Who Owes What.webp',
-            caption: 'See Who Owes What',
-            sub: 'Tax and tip are already in, and everyone sees how to pay you back'
-          },
-          { image: '09 Settle Up.webp',
-            caption: 'Smart Settle Up',
-            sub: 'Get the fewest payments needed to clear every balance, recorded with a single tap'
-          },
-          { image: '10 Get Paid Back.webp',
-            caption: 'Get Paid Back',
-            sub: 'Add your Venmo, Cash App, or other handles so people know exactly how to pay you back'
-          },
-          { image: '11 Save Favorites.webp',
-            caption: 'Save Favorites',
-            sub: 'Store recurring expenses for one-tap entry, with smart [Month] and [Day] variables'
-          }
-        ];
-
-        var featureData = {
-          free: [
-            'No ads',
-            'Unlimited groups',
-            'Unlimited expenses (no daily limits)',
-            'Up to 5 favorites with dynamic templates',
-            'Save payment methods to your profile',
-            'Custom expense categories',
-            'Smart settle-up suggestions'
-          ],
-          plus: [
-            'Receipt scanning',
-            'Share receipts with guests',
-            'Unlimited favorites',
-            'Search and filter transactions',
-            'Advanced spending analytics',
-            'Export data to CSV'
-          ]
-        };
-
-        var faqData = [
-          {
-            question: 'How does PayTogether work?',
-            answer: `Create or join a group, add shared expenses in seconds, and let PayTogether keep balances accurate for everyone. Add common expenses to favorites and avoid re-entering the same details repeatedly. Upload receipts to quickly capture expenses, and let group members and non-group members alike claim their items and see what they owe. When you're ready to settle up, PayTogether suggests the most efficient payments for everyone.`
-          },
-          {
-            question: 'Is there a mobile app?',
-            answer: `Yes! PayTogether is available for both iPhone and Android. Download it from the <a href="https://apps.apple.com/us/app/paytogether-split-expenses/id6759358041" target="_blank" rel="noopener noreferrer">App Store</a> or <a href="https://play.google.com/store/apps/details?id=app.paytogether" target="_blank" rel="noopener noreferrer">Google Play</a>.`
-          },
-          {
-            question: 'Is my data secure?',
-            answer: `All communication with PayTogether is encrypted with HTTPS and guarded by strict access controls. Only the people you invite into a group can see its balances, and we never hand that data to outside parties.`
-          },
-          {
-            question: 'Do all group members need accounts?',
-            answer: `Nope! You can add people to a group and split with them even if they don't have an account. They'll just need one to view the group themselves. Linked accounts can also save their payment methods, so whoever owes them sees how to pay.`
-          },
-          {
-            question: 'Who needs PayTogether Plus?',
-            answer: `PayTogether Plus is for anyone who wants the full feature set: receipt scanning, unlimited favorites, detailed analytics, CSV exports, and advanced search and filter. If you only want to scan receipts, you can buy 20 scans for $1.99 instead. They never expire.`
-          },
-          {
-            question: 'How does receipt scanning work?',
-            answer: `Take a photo of the receipt and PayTogether reads every item for you. Then split it evenly, pick who had what, or send a link so everyone can tap what they had. Tax and tip are shared fairly. Scanning comes with Plus, or you can buy 20 scans for $1.99. They never expire.`
-          },
-          {
-            question: 'How do guests claim items on a receipt?',
-            answer: `Send one link, and anyone can open it, tap what they had, and see their total. No app or account needed. They'll also see your saved payment methods, so they know how to pay you back. When you split with a group, anyone new is added to it by name, so the balances stay right.`
-          },
-          {
-            question: 'How do charge splits work?',
-            answer: `Tax, tip, fees, and discounts are shared based on what each person had, so a bigger order covers more of the tip. If you split a receipt evenly, everyone pays the same share of the whole bill.`
-          },
-          {
-            question: 'Does PayTogether support different currencies?',
-            answer: `Yes! Each group has a home currency. Expenses and receipts scanned in a different currency are automatically converted using current exchange rates. The converted amounts appear alongside the original currency so everyone knows exactly what they owe.`
-          },
-          {
-            question: 'What happens to my extra favorites if I leave Plus?',
-            answer: `Your five most recently used favorites stay active. Any extras are safely stored and can be reactivated if you're within the limit. Upgrading to Plus again will restore them all automatically.`
-          },
-          {
-            question: 'Can I export my transactions?',
-            answer: `Plus members can export group data to CSV, making it simple to run reports, share with other members, or archive history.`
-          },
-          {
-            question: 'How do I get support?',
-            answer: `Drop a note to <a href="mailto:support@paytogether.io">support@paytogether.io</a> and we'll get back to you as soon as we can.`
-          },
-          {
-            question: 'Do you take feature requests and feedback?',
-            answer: `Absolutely! We love hearing how we can make PayTogether work better for your specific needs. Whether it's a small improvement or a big new feature idea, drop us a line at <a href="mailto:feedback@paytogether.io">feedback@paytogether.io</a>.`
-          }
-        ];
-
-        var checkIcon = '<svg class="check-icon" viewBox="0 0 20 20" fill="currentColor">' +
-          '<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />' +
-          '</svg>';
-
-        function renderFeatureList(listId, items) {
-          var target = document.getElementById(listId);
-          if (!target) return;
-          target.innerHTML = '';
-          items.forEach(function (text) {
-            var li = document.createElement('li');
-            li.className = 'feature-item';
-            li.innerHTML = checkIcon + '<span>' + text + '</span>';
-            target.appendChild(li);
-          });
-        }
-
-        function renderCarousel(listId, items) {
-          var target = document.getElementById(listId);
-          if (!target) return;
-          target.innerHTML = '';
-          items.forEach(function (item) {
-            var li = document.createElement('li');
-            li.className = 'glide__slide';
-            li.innerHTML =
-              '<div class="carousel-item">' +
-                '<div class="carousel-card"><img src="assets/images/features/' + item.image + '" alt="' + item.caption + '" loading="lazy" /></div>' +
-                '<h2 class="carousel-caption">' + item.caption + '</h2>' +
-                '<p class="carousel-sub">' + item.sub + '</p>' +
-              '</div>';
-            target.appendChild(li);
-          });
-        }
-
-        renderCarousel('carousel-slides', carouselData);
-        renderFeatureList('free-features', featureData.free);
-
-          function renderFaqList(listId, items) {
-            var target = document.getElementById(listId);
-            if (!target) return;
-            target.innerHTML = '';
-            items.forEach(function (item) {
-              var li = document.createElement('li');
-              var details = document.createElement('details');
-              details.className = 'faq-item';
-
-              var summary = document.createElement('summary');
-              summary.textContent = item.question;
-              details.appendChild(summary);
-
-              var paragraph = document.createElement('p');
-              paragraph.innerHTML = item.answer;
-              details.appendChild(paragraph);
-
-              li.appendChild(details);
-              target.appendChild(li);
-            });
-          }
-
-          renderFaqList('faq-list', faqData);
-        renderFeatureList('plus-features', featureData.plus);
-      })();
-    </script>
     <script src="carousel.js" defer></script>
     <script src="utm.js" defer></script>
    </main>
@@ -479,14 +463,6 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-      }
-    });
-  </script>
 </body>
 
 </html>

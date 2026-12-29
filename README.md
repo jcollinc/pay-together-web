@@ -15,20 +15,26 @@ PayTogether helps friends, roommates, and travel groups split bills without the 
 - **Favorites & Templates** - One-click entry for recurring expenses
 - **Balance Summaries** - See who's up or down at a glance
 - **Settle-Up Suggestions** - Minimize the number of payments needed
-- **Receipt Scanning** - Upload receipts to generate transactions (Plus feature)
+- **Receipt Scanning** - Scan a receipt and split it line by line (Plus, or a scan pack)
 - **Analytics & Export** - Track spending patterns (Plus feature)
 - **Search & Filter** - Find any transaction quickly (Plus feature)
 
 ## About This Site
 
-This is the landing page for PayTogether, which will be updated occasionally as features evolve. 
+This is the landing page for PayTogether, plus its legal pages. It is plain HTML, CSS and JavaScript with no build step. A push to `main` deploys it on Vercel.
+
+- `index.html`, `privacy/`, `terms/`, `refund-policy/`, `404.html` - the pages
+- `analytics.js` - visit counts in PostHog, sent only from paytogether.io with no cookies, through the `/ingest` proxy in `vercel.json`
+- `carousel.js`, `utm.js` - the screenshot carousel, and UTM tags carried onto app links
+- `assets/vendor/` - pinned copies of Glide and PostHog, one folder per version
 
 ## Current Status
 
-**PayTogether is currently in private beta.** The pricing shown on the site reflects planned launch rates:
+PayTogether is live on the [App Store](https://apps.apple.com/us/app/paytogether-split-expenses/id6759358041), [Google Play](https://play.google.com/store/apps/details?id=app.paytogether) and the [web](https://app.paytogether.io).
 
 - **Free Forever** - Unlimited groups, unlimited expenses, up to 5 favorites
-- **Plus ($2.99/mo)** - Receipt scanning, Unlimited favorites, advanced analytics, CSV export, search/filter
+- **Plus ($2.99/mo or $29.99/yr)** - Receipt scanning, unlimited favorites, advanced analytics, CSV export, search and filter
+- **Scan pack ($1.99)** - 20 receipt scans that never expire
 
 ## Contributing
 
