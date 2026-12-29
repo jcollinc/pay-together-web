@@ -1,11 +1,17 @@
 /* Variables */
 :root {
   --container-max: 1100px;
-  --min-page-width: 334px;
+  --min-page-width: 320px;
+  /* Left and right edge shared by the header, hero, approach and footer */
+  --gutter: clamp(28px, 4vw, 56px);
+  --radius: 12px;
+  --header-bg: #e9f6ef;
   --muted: #6b7280;
   --brand-dark: #165a33;
   --brand-light: #76ac8c;
   --brand-footer: #164C2B;
+  /* Text on --brand-light, where white and --brand-dark are both hard to read */
+  --brand-ink: #0d3a21;
 }
 
 /* Reset */
@@ -43,17 +49,28 @@ html {
   justify-content: space-between;
 }
 
+/* No single words left alone on a last line */
+p,
+li {
+  text-wrap: pretty;
+}
+
+.hero .lead,
+.pricing .lead,
+.carousel-sub {
+  text-wrap: balance;
+}
+
 /* Header */
 .site-header {
-  background: #6d8f78;
+  background: var(--header-bg);
   color: white;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .site-header .container {
-  max-width: 100%;
-  padding-left: 28px;
-  padding-right: 28px;
+  max-width: 2000px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 .nav {
@@ -66,9 +83,12 @@ html {
 }
 
 .logo-img {
+  --logo-height: 48px;
   display: block;
   width: auto;
-  max-height: 48px;
+  height: var(--logo-height);
+  /* The file has blank space left of the P; pull it back so the P sits on the page edge */
+  margin-left: calc(var(--logo-height) * -0.27);
 }
 
 .site-header a {
@@ -79,8 +99,9 @@ html {
   display: inline-block;
   background: #004e00;
   color: white;
-  padding: 10px 18px;
+  padding: 12px 24px;
   border-radius: 999px;
+  font-size: 0.95rem;
   font-weight: 600;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
   text-decoration: none;
@@ -120,9 +141,7 @@ html {
   display: none;
   justify-content: center;
   gap: 10px;
-  padding: 12px 20px;
-  background: #6d8f78;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 var(--gutter) 14px;
 }
 
 .hero-badges .play-badge {
@@ -130,16 +149,21 @@ html {
 }
 
 @media (max-width:768px) {
+  .nav {
+    height: 64px;
+  }
+
   .nav-actions {
     display: none;
   }
 
   .hero-badges {
     display: flex;
+    justify-content: flex-start;
   }
 
   .logo-img {
-    max-height: 42px
+    --logo-height: 38px;
   }
 }
 
@@ -147,15 +171,11 @@ html {
   .container {
     padding: 0 14px
   }
-
-  .btn.pill {
-    padding: 8px 14px
-  }
 }
 
 @media (max-width:480px) {
   .logo-img {
-    max-height: 36px
+    --logo-height: 34px;
   }
 
   .carousel-item {
@@ -178,9 +198,9 @@ html {
 }
 
 .hero .container {
-  max-width: 100%;
-  padding-left: 28px;
-  padding-right: 28px
+  max-width: 2000px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter)
 }
 
 .hero-inner {
@@ -193,15 +213,15 @@ html {
 
 .hero-content {
   flex: 0 0 46%;
-  max-width: 720px;
-  padding-left: 28px
+  max-width: 720px
 }
 
 .hero-content h1 {
-  font-size: 2.8rem;
-  margin: 0 0 14px;
+  font-size: clamp(2.25rem, 3.35vw, 3rem);
+  margin: 0 0 16px;
   color: inherit;
-  line-height: 1.05
+  line-height: 1.1;
+  text-wrap: balance
 }
 
 .hero-content .lead {
@@ -214,12 +234,7 @@ html {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin: 32px 0 24px 0;
-}
-
-.hero-cta .btn {
-  padding: 12px 24px;
-  font-size: 0.95rem;
+  margin: 32px 0;
 }
 
 /* Ghost secondary on the dark hero — keeps "Get started free" dominant */
@@ -252,16 +267,12 @@ html {
 }
 
 .hero-highlight::before {
-  content: '\2713';
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  content: '';
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  font-size: 0.75rem;
+  /* The same check mark as the pricing lists */
+  background: rgba(255, 255, 255, 0.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E") center / 14px no-repeat;
   flex-shrink: 0;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
@@ -274,7 +285,7 @@ html {
   max-width: 100%;
   min-height: 360px;
   overflow: hidden;
-  border-radius: 10px
+  border-radius: var(--radius)
 }
 
 .hero-image img {
@@ -320,13 +331,16 @@ html {
     object-position: 60% center
   }
 
-  .hero-content {
-    padding-left: 0;
-    padding-right: 0
+  .hero {
+    padding-top: 28px;
   }
 
-  .hero-content h1 {
-    font-size: 2rem
+  .hero-inner {
+    gap: 28px;
+  }
+
+  .hero-highlight {
+    align-items: flex-start;
   }
 
   .hero-cta {
@@ -344,11 +358,11 @@ html {
 
 @media (max-width:600px) {
   .hero-content h1 {
-    font-size: 1.35rem
+    font-size: 2.125rem
   }
 
   .hero-content .lead {
-    font-size: 1rem
+    font-size: 1.05rem
   }
 
   .hero-cta {
@@ -362,15 +376,6 @@ html {
   }
 }
 
-@media (min-width:769px) {
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-}
-
 /* Approach */
 .approach {
   padding: 32px 0;
@@ -382,13 +387,13 @@ html {
 }
 
 .approach .container {
-  max-width: 100%;
+  max-width: 2000px;
   display: flex;
   gap: 48px;
   align-items: center;
   justify-content: flex-start;
-  padding-left: 28px;
-  padding-right: 28px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
   position: relative;
   z-index: 2
 }
@@ -396,7 +401,7 @@ html {
 .approach-image {
   flex: 0 0 34%;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius);
   min-height: 480px;
   max-height: 100%;
 }
@@ -413,8 +418,7 @@ html {
   flex: 1 1 54%;
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  padding-right: 28px;
+  gap: 24px;
 }
 
 .approach-block h2 {
@@ -462,9 +466,22 @@ html {
   font-size: 0.95rem;
 }
 
-@media (max-width: 1024px) {
+/* Narrow two-column layout: the photo fills its column instead of floating beside taller text */
+@media (min-width: 769px) and (max-width: 1024px) {
   .approach-highlights {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+
+  .approach-image {
+    align-self: stretch;
+    position: relative;
+  }
+
+  .approach-image img {
+    position: absolute;
+    inset: 0;
+    /* Keeps two faces whole in the narrow crop */
+    object-position: 18% 45%;
   }
 }
 
@@ -483,14 +500,19 @@ html {
 @media (max-width:768px) {
   .approach .container {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: stretch;
+    gap: 32px;
   }
 
   .approach-image {
     width: 100%;
-    height: 450px;
+    height: 420px;
+    min-height: 0;
     flex: none;
+  }
+
+  .approach-image img {
+    object-position: 50% 75%;
   }
 
   .approach::before {
@@ -499,27 +521,17 @@ html {
 
   .approach-highlights {
     grid-template-columns: 1fr;
-    justify-items: center;
+    gap: 16px;
+    margin-top: 8px;
   }
 
   .approach-content {
-    padding-right: 0;
-    align-items: center;
-    text-align: center;
-    gap: 32px;
+    gap: 20px;
   }
 
-  .approach-block {
-    width: 100%;
-    text-align: center;
-  }
-
-  .approach-highlight {
-    width: min(100%, 360px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .approach-block h2 {
+    font-size: 1.875rem;
+    line-height: 1.2;
   }
 }
 
@@ -600,7 +612,7 @@ html {
 
 .pricing-header {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 40px;
 }
 
 .pricing-header h2 {
@@ -629,7 +641,7 @@ html {
 .pricing-card {
   background: white;
   border-radius: 12px;
-  padding: 24px 20px;
+  padding: 32px 20px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(118, 172, 140, 0.15);
   position: relative;
@@ -755,7 +767,7 @@ html {
 }
 
 .pricing-card-body {
-  margin-bottom: 20px;
+  margin-bottom: 28px;
   flex-grow: 1;
 }
 
@@ -821,9 +833,7 @@ html {
 }
 
 .btn.pill.secondary:hover {
-  background: var(--brand-light);
-  color: white;
-  border-color: var(--brand-light);
+  background: #e9f6ef;
 }
 
 .btn.pill.primary {
@@ -834,12 +844,12 @@ html {
 }
 
 .btn.pill.primary:hover {
-  background: var(--brand-light);
-  border-color: var(--brand-light);
+  background: #1f7343;
+  border-color: #1f7343;
 }
 
 .savings {
-  color: var(--brand-light);
+  color: #2b7a4b;
   font-weight: 600;
 }
 
@@ -853,7 +863,7 @@ html {
   }
   
   .pricing-header h2 {
-    font-size: 2rem;
+    font-size: 1.875rem;
   }
   
   .pricing-header .lead {
@@ -880,7 +890,7 @@ html {
   }
   
   .pricing-card {
-    padding: 20px 18px;
+    padding: 28px 18px;
   }
   
   .amount {
@@ -897,17 +907,13 @@ html {
     margin-bottom: 32px;
   }
   
-  .pricing-header h2 {
-    font-size: 1.75rem;
-  }
-  
   .pricing-cards {
     max-width: 100%;
     gap: 16px;
   }
   
   .pricing-card {
-    padding: 18px 16px;
+    padding: 28px 16px;
   }
   
   .amount {
@@ -980,16 +986,16 @@ html {
 
 /* h2 captions below carousel items: dark green header */
 h2.carousel-caption {
-  margin-top: 10px;
-  color: var(--brand-dark);
+  margin: 20px 0 0;
+  color: var(--brand-ink);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   text-align: center;
 }
 
 .carousel-sub {
-  margin: 6px 0 0 0;
-  color: rgba(255,255,255,0.95);
+  margin: 8px 0 0 0;
+  color: var(--brand-ink);
   font-size: 0.95rem;
   text-align: center;
   max-width: 68%;
@@ -1058,14 +1064,15 @@ h2.carousel-caption {
 }
 
 .arrow-glyph {
-  display: inline-block;
-  line-height: 1;
-  font-size: 0.95rem;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 2.5px 2.5px 0 0;
+  transform: translateX(-2px) rotate(45deg);
 }
 
-/* The glyph points right; mirror it for the previous-slide button */
 .glide__arrow--left .arrow-glyph {
-  transform: scaleX(-1);
+  transform: translateX(2px) rotate(-135deg);
 }
 
 /* Desktop/tablet (2-3 per view): size phones by viewport height so they
@@ -1369,7 +1376,7 @@ h2.carousel-caption {
   }
 
   .faq-header h2 {
-    font-size: 2.2rem;
+    font-size: 1.875rem;
   }
 
   .faq-header .lead {
@@ -1387,53 +1394,15 @@ h2.carousel-caption {
 
 /* Legal pages */
 .legal-hero {
-  background: linear-gradient(145deg, #164c2b 0%, #0d3a21 62%, #0b2d19 100%);
+  background: var(--brand-dark);
   color: white;
-  padding: 120px 0 90px;
-  position: relative;
-  overflow: hidden;
-}
-
-.legal-hero::before {
-  content: "";
-  position: absolute;
-  inset: -140px -120px auto;
-  height: 320px;
-  background: radial-gradient(circle at top left, rgba(118, 172, 140, 0.5), rgba(10, 41, 23, 0));
-  pointer-events: none;
-}
-
-.legal-hero::after {
-  content: "";
-  position: absolute;
-  inset: auto -160px -160px 45%;
-  height: 340px;
-  background: radial-gradient(circle at bottom right, rgba(11, 108, 246, 0.32), rgba(10, 41, 23, 0));
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
-
-.legal-wave {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  line-height: 0;
-  transform: translateZ(0);
-}
-
-.legal-wave svg {
-  width: 100%;
-  height: 84px;
-  display: block;
+  padding: 64px 0;
 }
 
 .legal-shell {
-  max-width: 920px;
+  max-width: calc(760px + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 28px;
-  position: relative;
-  z-index: 1;
+  padding: 0 var(--gutter);
 }
 
 .legal-hero h1 {
@@ -1452,19 +1421,10 @@ h2.carousel-caption {
 .legal-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 18px;
-  margin-top: 32px;
-}
-
-.legal-meta span {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  gap: 6px 24px;
+  margin-top: 20px;
   font-size: 0.9rem;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .legal-meta a {
@@ -1479,46 +1439,14 @@ h2.carousel-caption {
 }
 
 .legal-content {
-  position: relative;
-  background: linear-gradient(180deg, #e9f6ef 0%, #f4faf6 40%, #ffffff 88%);
-  padding: 50px 0;
-}
-
-.legal-content::before {
-  content: "";
-  position: absolute;
-  inset: -120px 0 auto 0;
-  height: 220px;
-  background: linear-gradient(180deg, rgba(22, 90, 51, 0.08) 0%, rgba(22, 90, 51, 0) 100%);
-  pointer-events: none;
+  background: #fff;
+  padding: 48px 0 60px;
 }
 
 .legal-article {
-  position: relative;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(236, 246, 239, 0.96));
-  border-radius: 22px;
-  border: 1px solid rgba(22, 90, 51, 0.12);
-  box-shadow: 0 26px 60px rgba(17, 24, 39, 0.12);
-  padding: 56px;
   display: flex;
   flex-direction: column;
   gap: 36px;
-  backdrop-filter: blur(2px);
-}
-
-.legal-article::after {
-  content: "";
-  position: absolute;
-  inset: 16px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  pointer-events: none;
-  mix-blend-mode: soft-light;
-}
-
-.legal-article > div {
-  position: relative;
-  z-index: 1;
 }
 
 .legal-article h2 {
@@ -1537,7 +1465,7 @@ h2.carousel-caption {
   bottom: 0.4em;
   width: 4px;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--brand-light), rgba(11, 108, 246, 0.45));
+  background: var(--brand-light);
 }
 
 .legal-article h3 {
@@ -1578,51 +1506,25 @@ h2.carousel-caption {
   text-decoration-color: #0b6cf6;
 }
 
-@media (max-width: 900px) {
-  .legal-hero {
-    padding: 100px 0 70px;
-  }
-
-  .legal-hero h1 {
-    font-size: 2.3rem;
-  }
-
-  .legal-article {
-    padding: 44px 36px;
-    border-radius: 20px;
-  }
-}
-
 @media (max-width: 640px) {
-  .legal-shell {
-    padding: 0 18px;
-  }
-
   .legal-hero {
-    padding: 56px 0 40px;
+    padding: 40px 0;
   }
 
   .legal-hero h1 {
-    font-size: 1.95rem;
+    font-size: 2.125rem;
   }
 
   .legal-hero p.lead {
-    font-size: 1.02rem;
-  }
-
-  .legal-meta span {
-    font-size: 0.85rem;
-    padding: 6px 12px;
+    font-size: 1.05rem;
   }
 
   .legal-content {
-    padding: 40px 0 60px;
+    padding-top: 40px;
   }
 
   .legal-article {
-    padding: 32px 22px;
     gap: 28px;
-    border-radius: 18px;
   }
 
   .legal-article h2 {
@@ -1636,21 +1538,6 @@ h2.carousel-caption {
   }
 }
 
-@media (max-width: 460px) {
-  .legal-meta {
-    gap: 8px;
-  }
-
-  .legal-meta span {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .legal-article {
-    padding: 28px 20px;
-  }
-}
-
 /* Footer */
 .site-footer {
   position: relative;
@@ -1658,6 +1545,12 @@ h2.carousel-caption {
   color: rgba(255, 255, 255, 0.92);
   padding: 80px 0;
   z-index: 1;
+}
+
+.site-footer .footer-inner {
+  max-width: 2000px;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 .footer-inner {
@@ -1800,6 +1693,8 @@ h2.carousel-caption {
 
   .footer-bottom-inner {
     align-items: flex-start;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
   }
 
   .footer-links {
@@ -1812,8 +1707,6 @@ h2.carousel-caption {
 /* Large viewport constraints */
 @media (min-width:2000px) {
 
-  .hero .container,
-  .approach .container,
   .carousel .container,
   .carousel .container.carousel-inner {
     max-width: 2000px;
@@ -1823,15 +1716,7 @@ h2.carousel-caption {
 }
 
 @media (min-width:1400px) {
-  .footer-inner,
   .footer-bottom-inner {
     max-width: 1400px;
-    margin: 0 auto;
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-
-  .footer-inner {
-    justify-content: space-between;
   }
 }
